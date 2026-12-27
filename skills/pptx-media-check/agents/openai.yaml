@@ -1,0 +1,4 @@
+interface:
+  display_name: "PowerPoint Media Check"
+  short_description: "Locate missing audio and video in PowerPoint folders"
+  default_prompt: "Use $pptx-media-check to inspect my presentation folder and list media that could fail when I present on a different computer."

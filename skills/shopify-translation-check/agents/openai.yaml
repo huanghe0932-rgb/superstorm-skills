@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shopify Translation Check"
+  short_description: "Check returned Shopify translation CSVs offline"
+  default_prompt: "Use $shopify-translation-check to compare my Shopify export with both translation files and flag missing options, conflicts and glossary errors."

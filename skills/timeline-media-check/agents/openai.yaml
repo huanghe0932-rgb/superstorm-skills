@@ -1,0 +1,4 @@
+interface:
+  display_name: "Timeline Media Check"
+  short_description: "Check Premiere XML handoffs for missing or duplicate media"
+  default_prompt: "Use $timeline-media-check to compare this Premiere XML with the delivery folder and flag missing or ambiguous media in an offline HTML report."

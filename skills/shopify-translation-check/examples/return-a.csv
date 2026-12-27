@@ -1,0 +1,6 @@
+Type,Identification,Field,Locale,Market,Status,Default content,Translated content
+PRODUCT_OPTION,0012,name,de,,,Size,Maß
+PRODUCT_OPTION_VALUE,0012,name,de,,,Large,Groß
+PRODUCT_OPTION,0012,name,de,CH,,Size,Grösse
+PRODUCT_OPTION_VALUE,0014,name,de,,,Blue,
+PRODUCT,0020,title,de,,,"Raincoat, adult",Regenmantel

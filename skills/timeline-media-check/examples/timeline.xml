@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="5">
+  <sequence id="sequence-1">
+    <name>Market interview</name>
+    <rate><timebase>25</timebase><ntsc>FALSE</ntsc></rate>
+    <media>
+      <video>
+        <track>
+          <clipitem id="clip-1">
+            <name>Arrival</name><start>0</start><end>75</end>
+            <file id="card-a">
+              <name>C0001.MP4</name>
+              <pathurl>file://localhost/Volumes/Shoot/Card%20A/C0001.MP4</pathurl>
+            </file>
+          </clipitem>
+          <clipitem id="clip-2">
+            <name>Wide</name><start>75</start><end>150</end>
+            <file id="card-b">
+              <name>C0001.MP4</name>
+              <pathurl>file://localhost/Volumes/Shoot/Card%20B/C0001.MP4</pathurl>
+            </file>
+          </clipitem>
+        </track>
+        <track>
+          <clipitem id="clip-3">
+            <name>Lower third</name><start>20</start><end>70</end>
+            <file id="title"><pathurl>file://localhost/Volumes/Shoot/Graphics/Title.png</pathurl></file>
+          </clipitem>
+        </track>
+      </video>
+      <audio>
+        <track>
+          <clipitem id="clip-4">
+            <name>采访</name><start>0</start><end>150</end>
+            <file id="dialogue"><pathurl>file://localhost/Volumes/Shoot/Sound/采访.wav</pathurl></file>
+          </clipitem>
+        </track>
+      </audio>
+    </media>
+  </sequence>
+</xmeml>

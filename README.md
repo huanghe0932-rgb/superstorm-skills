@@ -6,9 +6,53 @@ Install one skill at a time, or run its Python helper without Codex.
 
 | Skill | 适合什么工作 · Use case | 环境 · Requires |
 | --- | --- | --- |
+| [PPT 演示前检查 · PowerPoint Media Check](skills/pptx-media-check/SKILL.md) | 换电脑前按页码和对象定位缺失的音视频、原机路径和网络依赖。Locate missing or linked audio and video by slide. | Python 3.11+ · standard library |
+| [剪辑工程交接检查 · Timeline Media Check](skills/timeline-media-check/SKILL.md) | 用剪辑 XML 对照交付目录，定位缺件及多张卡的同名素材。Check Premiere's Final Cut Pro 7 XML export against a media folder. | Python 3.11+ · standard library |
+| [Shopify 翻译回填核对 · Shopify Translation Check](skills/shopify-translation-check/SKILL.md) | 合查多份译稿，按语言和市场找漏译、冲突与术语差异。Check returned translation CSVs against the original and optional glossary. | Python 3.11+ · standard library |
 | [供应商报价单对比 · Supplier Quote Diff](skills/supplier-quote-diff/SKILL.md) | 按货号核对两版 CSV，找出涨跌价、缺项和疑点。Compare two price lists by SKU and flag rows that need review. | Python 3.11+ · standard library |
 
-## 试一试 · Try the example
+## 试一试 · Try the examples
+
+每组命令都从仓库根目录开始，任选一组。打开生成的 `review.html` 查看中文报告。脚本同时输出 JSON，只读源文件，不上传资料。再次运行请选新的示例目录名和报告名。报告可能包含原始路径、报价或译文，请留在本地。
+
+Run each block separately from the repository root. All fixtures are synthetic. Each script runs offline, prints JSON and can create a local HTML report. Choose fresh paths each time.
+
+### PPT 到现场还找得到视频吗？ · PowerPoint
+
+```sh
+cd skills/pptx-media-check
+python examples/make_demo.py demo
+python scripts/check_pptx.py demo --html review.html
+```
+
+第 3 页缺少 `missing.wav`。第 4 至 6 页依次引用交付目录外、本机和网络上的文件。换成自己的 `.pptx` 或交付文件夹后，按报告补齐文件，再到演示机试播。示例为结构测试，媒体是占位文件。
+
+> 用 `$pptx-media-check` 检查会议交付文件夹，列出要补的文件、页码和对象名。
+
+### 两张卡都有 C0001.MP4，该交哪一份？ · Timeline
+
+```sh
+cd skills/timeline-media-check
+python examples/make_demo.py demo-media
+python scripts/check_timeline.py examples/timeline.xml demo-media --html review.html
+```
+
+V1 上有两段素材需要对照卡号，A1 缺少 `采访.wav`。支持从 Premiere 导出的 Final Cut Pro 7 XML（`xmeml`）。原生工程和新版 FCPXML 暂不支持。候选只用于人工复核，脚本不会重连素材。
+
+> 用 `$timeline-media-check` 对照转交的 XML 和素材目录，按轨道和帧范围标出缺件和同名冲突。
+
+### 两份译稿能直接交给运营吗？ · Shopify
+
+```sh
+cd skills/shopify-translation-check
+python scripts/check_translations.py examples/original.csv examples/return-a.csv examples/return-b.csv --glossary examples/terms.csv --html review.html
+```
+
+原表 7 行中有 2 行通过，漏行、空译、冲突、原文改动和术语不符各 1 行。法语原表缺少选项名称，需另行确认导出范围。请使用 Shopify 翻译 CSV。脚本不连接店铺，译文含义仍需人工确认。
+
+> 用 `$shopify-translation-check` 对照原表、术语表和两份回稿，给我需要返工的文件名和行号。
+
+### 供应商报价怎么变了？ · Supplier quotes
 
 供应商打乱了行序，调换了单价列的位置，还把茶叶从整盒报价改成了按袋报价。哪些商品真的降价了？
 
@@ -35,7 +79,7 @@ Open the local report in your browser. The command also prints JSON. Pick a fres
 | TRAY | — | 5.00 | 仅新表 · new only |
 | INK | 1.20 | — | 仅旧表 · old only |
 
-## 换成自己的报价单 · Compare your files
+#### 换成自己的报价单 · Compare your files
 
 以旧表、新表为序提供两个 CSV。表头默认使用 `sku` 和 `price`，可指定列名。导出前将货号按文本保留，避免丢失前导零。币种、计价单位和包装需要一致，税率或起订量等额外条件可用 `--check` 指定。
 
@@ -49,11 +93,11 @@ Each distinct SKU is compared once. Empty IDs and repeated codes need manual rev
 
 ## 在 Codex 中使用 · Install one skill
 
-把 [`supplier-quote-diff`](skills/supplier-quote-diff) 整个目录复制到个人 skills 目录，例如 `~/.codex/skills/supplier-quote-diff`，保留脚本和示例。也可以给 Codex 发送下面的请求。
+从 [skills](skills) 里挑选一个完整目录，复制到个人 skills 目录，例如 `~/.codex/skills/pptx-media-check`，保留脚本和示例。也可以给 Codex 发送下面的请求，将末尾的目录名换成所需技能。
 
 > 请从 GitHub 仓库 huanghe0932-rgb/superstorm-skills 安装 skills/supplier-quote-diff。
 
-Once installed, try this prompt with your two files.
+Copy the selected folder into `~/.codex/skills/`, keeping its name and contents. For the quote example, try this prompt with your two files.
 
 > Use `$supplier-quote-diff` to compare old.csv and new.csv. List price changes separately from duplicate SKUs or changed units, then create a local HTML report.
 

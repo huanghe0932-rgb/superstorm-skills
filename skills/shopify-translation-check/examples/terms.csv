@@ -1,0 +1,4 @@
+Type,Locale,Market,Default content,Translated content
+PRODUCT_OPTION,de,,Size,Größe
+PRODUCT_OPTION,de,CH,Size,Grösse
+PRODUCT_OPTION_VALUE,fr,,Blue,Bleu
