@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supplier Quote Diff"
+  short_description: "Compare two supplier CSV price lists by SKU"
+  default_prompt: "Use $supplier-quote-diff to compare my two CSV quotes, flag ambiguous items, and create a local HTML report."
