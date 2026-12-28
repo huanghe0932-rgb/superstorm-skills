@@ -6,6 +6,7 @@ Install one skill at a time, or run its Python helper without Codex.
 
 | Skill | 适合什么工作 · Use case | 环境 · Requires |
 | --- | --- | --- |
+| [客户选片拣原片 · Photo Pick Copy](skills/photo-pick-copy/SKILL.md) | 按选片清单或 JPEG 文件夹拣出 RAW，核清重名后保留卡目录复制，可带 XMP。Copy selected RAW photos and optional sidecars from a JPEG shortlist. | Python 3.11+ · standard library |
 | [PPT 演示前检查 · PowerPoint Media Check](skills/pptx-media-check/SKILL.md) | 换电脑前按页码和对象定位缺失的音视频、原机路径和网络依赖。Locate missing or linked audio and video by slide. | Python 3.11+ · standard library |
 | [剪辑工程交接检查 · Timeline Media Check](skills/timeline-media-check/SKILL.md) | 用剪辑 XML 对照交付目录，定位缺件及多张卡的同名素材。Check Premiere's Final Cut Pro 7 XML export against a media folder. | Python 3.11+ · standard library |
 | [Shopify 翻译回填核对 · Shopify Translation Check](skills/shopify-translation-check/SKILL.md) | 合查多份译稿，按语言和市场找漏译、冲突与术语差异。Check returned translation CSVs against the original and optional glossary. | Python 3.11+ · standard library |
@@ -16,6 +17,28 @@ Install one skill at a time, or run its Python helper without Codex.
 每组命令都从仓库根目录开始，任选一组。打开生成的 `review.html` 查看中文报告。脚本同时输出 JSON，只读源文件，不上传资料。再次运行请选新的示例目录名和报告名。报告可能包含原始路径、报价或译文，请留在本地。
 
 Run each block separately from the repository root. All fixtures are synthetic. Each script runs offline, prints JSON and can create a local HTML report. Choose fresh paths each time.
+
+### 客户选了 IMG_0001，两张卡里都有怎么办？ · Photo Pick Copy
+
+```sh
+cd skills/photo-pick-copy
+python examples/make_demo.py demo
+python scripts/pick_photos.py demo/picks.txt demo/RAW --with-xmp --html review.html
+```
+
+打开 `review.html` 看两张卡的候选路径。5 条选片里有 2 条唯一匹配、1 条重名、1 条缺片、1 条重复选择。也可以把 `demo/picks.txt` 换成选中样片文件夹 `demo/Shortlist`。只读预览按完整文件名主体匹配，保留前导零。
+
+![选片报告示例，第一行列出两张卡里的同名文件，第五行提示缺片。Two cameras share IMG_0001 and IMG_0099 is missing.](docs/photo-pick-copy.png)
+
+在这个模拟案例中，客户确认选择 B 卡，并撤回了缺少的那一张。用已确认的清单复制到全新目录，得到 3 个 RAW 和 2 个 XMP 占位文件。真实选片需要按自己的核对结果准备清单。
+
+```sh
+python scripts/pick_photos.py demo/resolved.txt demo/RAW --with-xmp --copy-to Selected
+```
+
+Preview a UTF-8 list or a folder of chosen JPEGs. Missing or ambiguous picks block the entire copy. The copy command uses a resolved list and verifies the file contents. The example uses text placeholders. See [matching rules and limits](skills/photo-pick-copy/SKILL.md).
+
+> 用 `$photo-pick-copy` 对照客户选中的 JPEG 和两张卡的 RAW，先列出缺片和同名候选，确认后把原片及 XMP 复制到新文件夹。
 
 ### PPT 到现场还找得到视频吗？ · PowerPoint
 

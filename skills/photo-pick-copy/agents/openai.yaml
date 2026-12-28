@@ -1,0 +1,4 @@
+interface:
+  display_name: "Photo Pick Copy"
+  short_description: "Match client JPEG picks to RAW files and copy chosen photos"
+  default_prompt: "Use $photo-pick-copy to preview which RAW files match a client JPEG shortlist and flag missing or ambiguous picks."
