@@ -6,6 +6,7 @@ Install one skill at a time, or run its Python helper without Codex.
 
 | Skill | 适合什么工作 · Use case | 环境 · Requires |
 | --- | --- | --- |
+| [CSV 标签纸排版 · CSV Label Sheet](skills/csv-label-sheet/SKILL.md) | 按份数生成可打印标签和校准页，首张可跳过已用格。Print variable quantities on pre-cut sheets, skipping used positions. | Python 3.11+ · Chrome / Edge |
 | [客户选片拣原片 · Photo Pick Copy](skills/photo-pick-copy/SKILL.md) | 按选片清单或 JPEG 文件夹拣出 RAW，核清重名后保留卡目录复制，可带 XMP。Copy selected RAW photos and optional sidecars from a JPEG shortlist. | Python 3.11+ · standard library |
 | [PPT 演示前检查 · PowerPoint Media Check](skills/pptx-media-check/SKILL.md) | 换电脑前按页码和对象定位缺失的音视频、原机路径和网络依赖。Locate missing or linked audio and video by slide. | Python 3.11+ · standard library |
 | [剪辑工程交接检查 · Timeline Media Check](skills/timeline-media-check/SKILL.md) | 用剪辑 XML 对照交付目录，定位缺件及多张卡的同名素材。Check Premiere's Final Cut Pro 7 XML export against a media folder. | Python 3.11+ · standard library |
@@ -14,9 +15,25 @@ Install one skill at a time, or run its Python helper without Codex.
 
 ## 试一试 · Try the examples
 
-每组命令都从仓库根目录开始，任选一组。打开生成的 `review.html` 查看中文报告。脚本同时输出 JSON，只读源文件，不上传资料。再次运行请选新的示例目录名和报告名。报告可能包含原始路径、报价或译文，请留在本地。
+每组命令都从仓库根目录开始，任选一组。打开生成的 HTML 查看结果。脚本同时输出 JSON，只读源文件，不上传资料。再次运行请选新的示例目录名和输出文件名。输出可能包含商品信息、原始路径、报价或译文，请留在本地。
 
 Run each block separately from the repository root. All fixtures are synthetic. Each script runs offline, prints JSON and can create a local HTML report. Choose fresh paths each time.
+
+### 三格已经用过，剩下的标签怎么排？ · CSV Label Sheet
+
+```sh
+cd skills/csv-label-sheet
+python scripts/label_sheet.py examples/a4.json proof.html --proof
+python scripts/label_sheet.py examples/a4.json labels.html --csv examples/items.csv
+```
+
+[示例清单](skills/csv-label-sheet/examples/items.csv)按每种文具的份数排出 22 枚标签。首张 21 格跳过第 1、2、5 格后排入 18 枚，第二张从第 1 格开始排剩下的 4 枚。先用普通纸按 100% 打印编号校准页，核对实际标签尺寸和间距。使用余纸前请确认打印机和标签纸允许再次进纸。
+
+Adapt the [sample layout](skills/csv-label-sheet/examples/a4.json) to your stock. Open the local HTML in Chrome or Edge with JavaScript enabled to check text fit. The proof contains only positions. [Layout and print settings](skills/csv-label-sheet/SKILL.md)
+
+![首张跳过三个已用格，第一枚标签落在第 3 格。The first label starts at slot 3.](docs/csv-label-sheet.png)
+
+> 用 `$csv-label-sheet` 按清单里的份数排版。第一张的第 1、2、5 格已用，先生成校准页，再输出商品标签。
 
 ### 客户选了 IMG_0001，两张卡里都有怎么办？ · Photo Pick Copy
 

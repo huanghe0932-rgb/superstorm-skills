@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{title}}</title>
+<style>
+@page { size: {{width}} {{height}}; margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif; color: #162f33; background: #edf2f1 }
+header { background: #133637; color: white; padding: 24px max(16px, (100% - 860px)/2) }
+header div { display: flex; align-items: center; gap: 14px; justify-content: space-between; flex-wrap: wrap }
+h1 { font-size: 22px; margin: 0; letter-spacing: .02em }
+p { margin: 6px 0; font-variant-numeric: tabular-nums }
+header p { color: #d0e6e2 }
+button { padding: 10px 18px; background: #b4f5cb; color: #122f31; cursor: pointer; font: inherit; font-weight: 700; border-radius: 7px; border: 0 }
+button:disabled { opacity: .5; cursor: default }
+aside, section { width: min({{width}}, 100% - 32px); margin: 18px auto }
+aside { font-size: 14px }
+#status { color: #9d2d18; font-weight: 650 }
+.ready #status { color: #146348 }
+h2 { font-size: 13px; font-weight: 600; color: #46696a; margin: 0 0 8px }
+.sheet { position: relative; background: white; color: #111; width: {{width}}; height: {{height}}; box-shadow: 0 2px 12px #15373a1a;
+  overflow: hidden; transform-origin: 0 0 }
+.cell { position: absolute; width: {{lw}}; height: {{lh}}; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden }
+.label { box-shadow: inset 0 0 0 1px #b3c9c4; border-radius: 2mm }
+.text { flex: none; width: max-content; white-space: pre; font-size: 11pt; line-height: 1.32; font-variant-numeric: tabular-nums }
+.text div:first-child { font-weight: 750; font-size: 1.25em }
+.text div:nth-child(3) { letter-spacing: .045em }
+.used { background: repeating-linear-gradient(135deg,#eef2f1 0 6px,#dfe7e5 6px 7px); color: #627b76; font-size: 10pt }
+.proof { border: .24mm solid #333; font: 10pt monospace; color: #111 }
+.proof.used { border-style: dashed }
+.bad { background: #feece6; box-shadow: inset 0 0 0 2px #c43b12; color: #a62d0a }
+#warning { display: none }
+@media screen {
+  main { overflow: clip }
+  .sheet { transform: scale(var(--zoom,1)) }
+  .frame { height: calc({{height}} * var(--zoom,1)) }
+}
+@media print {
+  body { background: white }
+  header, aside, h2, .used:not(.proof) { display: none }
+  section { margin: 0; width: auto; break-after: page }
+  section:last-child { break-after: auto }
+  .sheet, .label { box-shadow: none; border-radius: 0 }
+  .proof { background: white }
+  body:not(.ready) main { display: none }
+  body:not(.ready) #warning { display: block; padding: 5mm; font-size: 10pt }
+}
+</style>
+<header>
+  <div><h1>{{title}}</h1><button disabled>打印 / 保存 PDF</button></div>
+  <p>{{summary}}　·　{{note}}</p>
+</header>
+<aside>
+  <p id="status" role="status">正在核对文字尺寸，请启用 JavaScript。Checking text fit, JavaScript required.</p>
+  <p>按实际大小 100% 打印，关闭页边距和页眉页脚。先在普通纸上校准。</p>
+  <p lang="en">Match the paper size. Print at 100%, margins off, no headers or footers. Test on plain paper first.</p>
+</aside>
+<p id="warning">请先返回预览核对文字尺寸。Check text fit in the preview before printing.</p>
+<main>
+{{sheets}}
+</main>
+<script>
+"use strict";
+const button = document.querySelector("button");
+const statusLine = document.getElementById("status");
+const sheets = document.querySelectorAll(".sheet");
+for (const sheet of sheets) {
+  const frame = document.createElement("div");
+  frame.className = "frame";
+  sheet.replaceWith(frame);
+  frame.appendChild(sheet);
+}
+function resize() {
+  const first = sheets[0];
+  const scale = Math.min(1, first.parentElement.clientWidth / first.offsetWidth);
+  document.documentElement.style.setProperty("--zoom", scale);
+}
+function checkFit() {
+  const fails = new Set();
+  const blocks = [...document.querySelectorAll(".text")];
+  const pad = 4 * 96 / 25.4; // 2 mm on each edge
+  const sizes = blocks.map(block => {
+    const cell = block.parentElement;
+    const factor = Math.min((cell.clientWidth - pad) / block.offsetWidth,
+                            (cell.clientHeight - pad) / block.offsetHeight);
+    return Math.max(8, Math.min(11, Math.floor(factor * 10.8 * 10) / 10));
+  });
+  blocks.forEach((block,i) => { block.style.fontSize = sizes[i] + "pt"; });
+  for (const block of blocks) {
+    const cell = block.parentElement;
+    if (block.offsetWidth + pad > cell.clientWidth || block.offsetHeight + pad > cell.clientHeight) {
+      cell.classList.add("bad");
+      fails.add(cell.dataset.row);
+    }
+  }
+  if (fails.size) {
+    statusLine.textContent = "文字放不下，请缩短内容或调整版式。Text exceeds label area. CSV 行 / lines " +
+      [...fails].slice(0,12).join(", ") + (fails.size > 12 ? " …" : "");
+    return;
+  }
+  statusLine.textContent = "尺寸检查通过，请核对内容与纸张。Text fits. Check content and alignment.";
+  document.body.classList.add("ready");
+  button.disabled = false;
+}
+resize();
+window.addEventListener("resize", resize);
+button.addEventListener("click", () => window.print());
+document.fonts.ready.then(checkFit);
+</script>
+</html>

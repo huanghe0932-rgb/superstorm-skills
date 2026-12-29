@@ -1,0 +1,4 @@
+interface:
+  display_name: "CSV Label Sheet"
+  short_description: "Lay out CSV labels by quantity and skip used cells on sheet one"
+  default_prompt: "Use $csv-label-sheet to lay out my CSV by quantity, skip the used positions on my first sheet and create a calibration page before printing."
