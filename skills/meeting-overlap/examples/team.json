@@ -1,0 +1,26 @@
+{
+  "start_date": "2026-03-02",
+  "weeks": 5,
+  "minutes": 60,
+  "step": 30,
+  "people": [
+    {
+      "name": "伦敦",
+      "zone": "Europe/London",
+      "days": [1, 2, 3, 4, 5],
+      "hours": ["09:00-16:30"]
+    },
+    {
+      "name": "纽约",
+      "zone": "America/New_York",
+      "days": [1, 2, 3, 4, 5],
+      "hours": ["09:00-17:00"]
+    },
+    {
+      "name": "上海",
+      "zone": "Asia/Shanghai",
+      "days": [1, 2, 3, 4, 5],
+      "hours": ["20:00-23:00"]
+    }
+  ]
+}

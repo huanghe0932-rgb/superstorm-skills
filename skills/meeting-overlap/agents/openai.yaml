@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meeting Overlap"
+  short_description: "Find weekly meeting times across time zones and DST changes"
+  default_prompt: "Use $meeting-overlap to find a recurring meeting time within local working hours and show each date in each time zone."

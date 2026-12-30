@@ -6,6 +6,7 @@ Install one skill at a time, or run its Python helper without Codex.
 
 | Skill | 适合什么工作 · Use case | 环境 · Requires |
 | --- | --- | --- |
+| [跨时区周会排期 · Meeting Overlap](skills/meeting-overlap/SKILL.md) | 找到每周都可行的时间，标出夏令时引起的变化。Find recurring meeting times across time zones, shifts and days off. | Python 3.11+ · IANA time zone data |
 | [CSV 标签纸排版 · CSV Label Sheet](skills/csv-label-sheet/SKILL.md) | 按份数生成可打印标签和校准页，首张可跳过已用格。Print variable quantities on pre-cut sheets, skipping used positions. | Python 3.11+ · Chrome / Edge |
 | [客户选片拣原片 · Photo Pick Copy](skills/photo-pick-copy/SKILL.md) | 按选片清单或 JPEG 文件夹拣出 RAW，核清重名后保留卡目录复制，可带 XMP。Copy selected RAW photos and optional sidecars from a JPEG shortlist. | Python 3.11+ · standard library |
 | [PPT 演示前检查 · PowerPoint Media Check](skills/pptx-media-check/SKILL.md) | 换电脑前按页码和对象定位缺失的音视频、原机路径和网络依赖。Locate missing or linked audio and video by slide. | Python 3.11+ · standard library |
@@ -18,6 +19,23 @@ Install one skill at a time, or run its Python helper without Codex.
 每组命令都从仓库根目录开始，任选一组。打开生成的 HTML 查看结果。脚本同时输出 JSON，只读源文件，不上传资料。再次运行请选新的示例目录名和输出文件名。输出可能包含商品信息、原始路径、报价或译文，请留在本地。
 
 Run each block separately from the repository root. All fixtures are synthetic. Each script runs offline, prints JSON and can create a local HTML report. Choose fresh paths each time.
+
+### 欧美换夏令时的日期不同，周会几点开？ · Meeting Overlap
+
+伦敦、纽约和上海要连续五个周一开一小时会。按各地给出的可用时段，每半小时试一个开始时间，五周都能开会的只有伦敦时间 14:00。纽约先是 09:00，中间三周是 10:00，最后一周回到 09:00。上海最后一周从 22:00 提前到 21:00。
+
+```sh
+cd skills/meeting-overlap
+python scripts/meeting_overlap.py examples/team.json --html review.html
+```
+
+![五周的可选时间和当地钟点变化 · Local times across five Mondays](docs/meeting-overlap.png)
+
+按[示例](skills/meeting-overlap/examples/team.json)填写每个人的时区、工作日、可用时段和休假日期。第一人的当地时间固定。支持夜班、午休和跨日，设 `weeks` 为 1 可查单日。缺少系统时区数据时需安装 [tzdata](https://pypi.org/project/tzdata/)。仅按给定条件计算，不读取日历或发送邀请。
+
+The first person sets the anchor time zone. Each date uses its own UTC offset. The report shows fixed starts and weekly alternatives, even if the series has no shared start. Use a Python environment with a system time zone database or the `tzdata` package.
+
+> 用 `$meeting-overlap` 按伦敦时间找接下来五个周一都能开会的时段，标出纽约和上海哪几次需要改闹钟。
 
 ### 三格已经用过，剩下的标签怎么排？ · CSV Label Sheet
 
