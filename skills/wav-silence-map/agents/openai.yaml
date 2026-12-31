@@ -1,0 +1,4 @@
+interface:
+  display_name: "WAV Silence Map"
+  short_description: "Find long quiet regions and export Audacity labels"
+  default_prompt: "Use $wav-silence-map to flag pauses lasting at least one second in my WAV and export Audacity region labels for review."

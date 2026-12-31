@@ -6,6 +6,7 @@ Install one skill at a time, or run its Python helper without Codex.
 
 | Skill | 适合什么工作 · Use case | 环境 · Requires |
 | --- | --- | --- |
+| [录音长静音检查 · WAV Silence Map](skills/wav-silence-map/SKILL.md) | 找出整段停顿和单个麦克风的安静区间，导出 Audacity 标签。Locate long pauses across all channels or one mic in a PCM WAV. | Python 3.11+ · standard library |
 | [跨时区周会排期 · Meeting Overlap](skills/meeting-overlap/SKILL.md) | 找到每周都可行的时间，标出夏令时引起的变化。Find recurring meeting times across time zones, shifts and days off. | Python 3.11+ · IANA time zone data |
 | [CSV 标签纸排版 · CSV Label Sheet](skills/csv-label-sheet/SKILL.md) | 按份数生成可打印标签和校准页，首张可跳过已用格。Print variable quantities on pre-cut sheets, skipping used positions. | Python 3.11+ · Chrome / Edge |
 | [客户选片拣原片 · Photo Pick Copy](skills/photo-pick-copy/SKILL.md) | 按选片清单或 JPEG 文件夹拣出 RAW，核清重名后保留卡目录复制，可带 XMP。Copy selected RAW photos and optional sidecars from a JPEG shortlist. | Python 3.11+ · standard library |
@@ -19,6 +20,23 @@ Install one skill at a time, or run its Python helper without Codex.
 每组命令都从仓库根目录开始，任选一组。打开生成的 HTML 查看结果。脚本同时输出 JSON，只读源文件，不上传资料。再次运行请选新的示例目录名和输出文件名。输出可能包含商品信息、原始路径、报价或译文，请留在本地。
 
 Run each block separately from the repository root. All fixtures are synthetic. Each script runs offline, prints JSON and can create a local HTML report. Choose fresh paths each time.
+
+### 双麦采访里，哪几段两边都安静？ · WAV Silence Map
+
+```sh
+cd skills/wav-silence-map
+python examples/make_demo.py demo.wav
+python scripts/map_silence.py demo.wav --html review.html --labels both.txt
+python scripts/map_silence.py demo.wav --channel 1 --labels left.txt
+```
+
+这段 10 秒的合成立体声里，两边同时安静至少 1 秒的区间有 3 段，共 4.2 秒。只查左声道会多出 2.2–3.6 秒，此时右边还有声音。用 Audacity 从零点打开同一段 WAV，导入 `both.txt` 作为标签，逐段听过再决定怎么剪。
+
+![离线听审清单，显示三处共同停顿和提前一秒的试听位置。Three quiet intervals and their review start times.](docs/wav-silence-map.png)
+
+Use an integer PCM WAV and keep the original unchanged. The default marks intervals lasting at least 1 second with every selected sample at or below −45 dBFS. The 400 ms gap is skipped. Import the TXT as Audacity labels on the same timeline. [Thresholds and limits](skills/wav-silence-map/SKILL.md).
+
+> 用 `$wav-silence-map` 找出采访里两个声道都安静至少一秒的地方，给我一份离线听审清单和 Audacity 区间标签，再单独核对右声道。保留原录音。
 
 ### 欧美换夏令时的日期不同，周会几点开？ · Meeting Overlap
 
