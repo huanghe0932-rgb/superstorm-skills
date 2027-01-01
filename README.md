@@ -6,6 +6,7 @@ Install one skill at a time, or run its Python helper without Codex.
 
 | Skill | 适合什么工作 · Use case | 环境 · Requires |
 | --- | --- | --- |
+| [ZIP 文件名交付检查 · ZIP Name Check](skills/zip-name-check/SKILL.md) | 不解压就能检查重名、保留名和路径长度。Check a ZIP or filename list for collisions and Windows naming issues. | Python 3.11+ · standard library |
 | [录音长静音检查 · WAV Silence Map](skills/wav-silence-map/SKILL.md) | 找出整段停顿和单个麦克风的安静区间，导出 Audacity 标签。Locate long pauses across all channels or one mic in a PCM WAV. | Python 3.11+ · standard library |
 | [跨时区周会排期 · Meeting Overlap](skills/meeting-overlap/SKILL.md) | 找到每周都可行的时间，标出夏令时引起的变化。Find recurring meeting times across time zones, shifts and days off. | Python 3.11+ · IANA time zone data |
 | [CSV 标签纸排版 · CSV Label Sheet](skills/csv-label-sheet/SKILL.md) | 按份数生成可打印标签和校准页，首张可跳过已用格。Print variable quantities on pre-cut sheets, skipping used positions. | Python 3.11+ · Chrome / Edge |
@@ -20,6 +21,21 @@ Install one skill at a time, or run its Python helper without Codex.
 每组命令都从仓库根目录开始，任选一组。打开生成的 HTML 查看结果。脚本同时输出 JSON，只读源文件，不上传资料。再次运行请选新的示例目录名和输出文件名。输出可能包含商品信息、原始路径、报价或译文，请留在本地。
 
 Run each block separately from the repository root. All fixtures are synthetic. Each script runs offline, prints JSON and can create a local HTML report. Choose fresh paths each time.
+
+### 客户解压后，两份封面会重名吗？ · ZIP Name Check
+
+```sh
+cd skills/zip-name-check
+python scripts/check_names.py --manifest examples/delivery.json --max-path 60 --html review.html
+```
+
+[示例清单](skills/zip-name-check/examples/delivery.json) 有 9 条路径，5 个问题涉及 8 条。第 1、2 条封面只差大小写，第 4、5 条的 Café 看起来相同，重音的写法却不同。报告用序号区分它们。示例把长度上限调到 60，返回码 1 表示有内容需要复核。
+
+For a real ZIP run `python scripts/check_names.py delivery.zip --html check.html` from the same folder. Add `--destination` with a full Windows folder to include that prefix in the default 259-unit budget. Exit 1 means review the findings. The tool checks names without extracting files or checking their contents.
+
+> 用 `$zip-name-check` 检查交付.zip，按条目序号列出可能互相覆盖的文件，保留原包，生成本地报告。
+
+![示例中两组文件名冲突及其他复核项 · ZIP filename review](docs/zip-name-check.png)
 
 ### 双麦采访里，哪几段两边都安静？ · WAV Silence Map
 

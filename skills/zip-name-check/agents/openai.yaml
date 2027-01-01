@@ -1,0 +1,4 @@
+interface:
+  display_name: "ZIP Name Check"
+  short_description: "Check ZIP filenames before a Windows handoff"
+  default_prompt: "Use $zip-name-check to check the archive for Windows filename conflicts and show what to fix before delivery."
